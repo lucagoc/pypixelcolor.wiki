@@ -1,4 +1,4 @@
-### `set_orientation`
+# `set_orientation`
 
 **Description:** Set the orientation of the device.
 
@@ -6,7 +6,7 @@
 
 - `orientation` (int): Orientation value (0-3). Default: 0
 
-### `clear`
+# `clear`
 
 **Description:** Clear the EEPROM.
 
