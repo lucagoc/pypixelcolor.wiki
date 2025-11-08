@@ -1,27 +1,35 @@
-# Tutorial : Getting BLE logs from an Android device
+# Getting BLE logs from an Android device
 
-Requirements:
+## Requirements
 
 - An Android device with Bluetooth capabilities
 - [adb](https://developer.android.com/tools/releases/platform-tools) (Android Debug Bridge) installed on your computer
 - USB cable to connect the Android device to your computer (or Wifi for wireless setup)
 - [Wireshark](https://www.wireshark.org/) if you want to analyze the logs
 
-## Steps
+## Step-by-step guide
 
-Before you start capturing BLE logs, you need to prepare your Android device:
+Before you start capturing BLE logs, you need to prepare your Android device.
 
-1. Enable USB debugging on your Android device:
-   - Go to **Settings** > **About phone**.
-   - Tap on **Build number** 7 times to enable Developer options.
-   - Go back to **Settings** > **Developer options** and enable **USB debugging**.
-   *Steps may vary slightly depending on your Android version and device manufacturer.*
-2. **Enable Bluetooth HCI snoop log** on your Android device:
-   - Go to **Settings** > **Developer options**.
-   - Scroll down and set **Bluetooth HCI snoop log** to **Enabled**.
-   - Restart the bluetooth service by toggling Bluetooth off and then on again.
+### Enable USB debugging on your Android device
 
-You can now do actions on your Android device that will generate BLE logs. When you are done, follow these steps to retrieve the logs:
+- Go to **Settings** > **About phone**.
+- Tap on **Build number** 7 times to enable Developer options.
+- Go back to **Settings** > **Developer options** and enable **USB debugging**.
+
+*Steps may vary slightly depending on your Android version and device manufacturer.*
+
+### Enable Bluetooth HCI snoop log on your Android device
+
+Go to **Settings** > **Developer options**.
+Scroll down and set **Bluetooth HCI snoop log** to **Enabled**.
+Restart the bluetooth service by toggling Bluetooth off and then on again.
+
+You can now do actions on your Android device that will generate BLE logs.
+
+### Capture the BLE logs
+
+When you are done, follow these steps to retrieve the logs:
 
 1. **Connect your Android device** to your computer using a USB cable or ensure you have a wireless ADB setup.
 2. **Open a terminal** or command prompt on your computer.
