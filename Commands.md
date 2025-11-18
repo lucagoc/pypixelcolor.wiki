@@ -321,53 +321,6 @@ Supports:
 
 # send\_text
 
-<a id="send_text.get_font_path"></a>
-
-#### get\_font\_path
-
-```python
-def get_font_path(font_name: str) -> str
-```
-
-Get the path to the font directory or file.
-
-<a id="send_text.charimg_to_hex_string"></a>
-
-#### charimg\_to\_hex\_string
-
-```python
-def charimg_to_hex_string(img: Image.Image) -> tuple[bytes, int]
-```
-
-Convert a character image to a bytes representation (one line after another).
-
-**Returns**:
-
-- `tuple` - (bytes_data, char_width)
-
-<a id="send_text.char_to_hex"></a>
-
-#### char\_to\_hex
-
-```python
-def char_to_hex(character: str, char_size: int, font_offset: tuple[int, int],
-                font: str, font_size: int) -> tuple[Optional[bytes], int]
-```
-
-Convert a character to its hexadecimal representation.
-
-**Arguments**:
-
-- `character` _str_ - The character to convert.
-- `text_size` _int_ - The size of the text (height of the matrix).
-- `font_offset` _tuple[int, int]_ - The (x, y) offset for the font.
-- `font` _str_ - The font name to use.
-  
-
-**Returns**:
-
-- `tuple` - (hex_string, char_width)
-
 <a id="send_text.send_text"></a>
 
 #### send\_text
