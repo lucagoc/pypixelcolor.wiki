@@ -35,4 +35,4 @@ You can execute multiple commands in a single call. For example, to clear the di
 pypixelcolor -a 30:E1:AF:BD:5F:D0 -c clear -c set_brightness 0 -c set_clock_mode
 ```
 
-For more information on available commands, refer to the [Commands](Commands.md) page.
+For more information on available commands, refer to the [Commands](https://github.com/lucagoc/pypixelcolor/wiki/Commands) page.
