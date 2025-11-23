@@ -282,19 +282,30 @@ Note : Command is the same as get_device_info.
 
 # send\_image
 
+<a id="send_image.ResizeMethod"></a>
+
+## ResizeMethod Objects
+
+```python
+class ResizeMethod(Enum)
+```
+
+Enumeration for image resize modes.
+
 <a id="send_image.send_image"></a>
 
 #### send\_image
 
 ```python
-def send_image(path_or_hex: Union[str, Path],
-               fit_mode: str = 'crop',
+def send_image(path: Union[str, Path],
+               resize_method: Union[str, ResizeMethod] = ResizeMethod.CROP,
                device_info: Optional[DeviceInfo] = None)
 ```
 
 Send an image or animation.
 Supports:
 - .png, .webp, .jpg, .jpeg, .bmp, .tiff (static)
+- .heic, .heif (static, requires pillow-heif library)
 - .gif (animated)
 - Raw hexadecimal strings (PNG or GIF) and RGB stream files (needs to be same size as device)
 
@@ -302,7 +313,7 @@ Supports:
 
 - `path_or_hex` - Either a file path (str/Path) or hexadecimal string.
 - `device_info` - Device information (injected automatically by DeviceSession).
-- `fit_mode` - Resize mode - 'crop' (default) or 'fit'.
+- `resize_method` - Resize method - 'crop' (default) or 'fit'.
   'crop' will fill the entire target area and crop excess.
   'fit' will fit the entire image with black padding.
   
@@ -316,6 +327,28 @@ Supports:
 
   If device_info is available, the image will be automatically resized
   to match the target device dimensions if necessary.
+
+<a id="send_image.send_image_hex"></a>
+
+#### send\_image\_hex
+
+```python
+def send_image_hex(hex_string: Union[str, bytes],
+                   file_extension: str,
+                   resize_method: Union[str, ResizeMethod] = ResizeMethod.CROP,
+                   device_info: Optional[DeviceInfo] = None)
+```
+
+Send an image or animation from a hexadecimal string.
+
+**Arguments**:
+
+- `hex_string` - Hexadecimal representation of image data.
+- `file_extension` - File extension to indicate image type (e.g. '.png', '.gif').
+- `device_info` - Device information (injected automatically by DeviceSession).
+- `resize_method` - Resize method - 'crop' (default) or 'fit'.
+  'crop' will fill the entire target area and crop excess.
+  'fit' will fit the entire image with black padding.
 
 <a id="send_text"></a>
 
@@ -332,9 +365,7 @@ def send_text(text: str,
               save_slot: int = 0,
               speed: int = 80,
               color: str = "ffffff",
-              font: Union[Font, str] = Font.CUSONG,
-              font_size: Optional[int] = None,
-              font_offset: Optional[Optional[tuple[int, int]]] = None,
+              font: Union[str, FontConfig] = "CUSONG",
               char_height: Optional[int] = None,
               device_info: Optional[DeviceInfo] = None)
 ```
@@ -349,10 +380,8 @@ Send a text to the device with configurable parameters.
 - `save_slot` _int, optional_ - Save slot (1-10). Defaults to 1.
 - `speed` _int, optional_ - Animation speed (0-100). Defaults to 80.
 - `color` _str, optional_ - Text color in hex. Defaults to "ffffff".
-- `font` _str, optional_ - Font name. Defaults to "default".
-- `font_offset_x` _int, optional_ - Font X offset. Defaults to 0.
-- `font_offset_y` _int, optional_ - Font Y offset. Defaults to 0.
-- `text_size` _int, optional_ - Text size. Auto-detected from device_info if not specified.
+- `font` _str | FontConfig, optional_ - Built-in font name, file path, or FontConfig object. Defaults to "CUSONG". Built-in fonts are "CUSONG", "SIMSUN", "VCR_OSD_MONO".
+- `char_height` _int, optional_ - Character height. Auto-detected from device_info if not specified.
 - `device_info` _DeviceInfo, optional_ - Device information (injected automatically by DeviceSession).
   
 
